@@ -9,6 +9,8 @@ alias cat="bat"
 alias find="fd"
 
 # Homelab: update every Docker stack on the server (`dup --dry-run` to preview)
+# Tailscale CLI ships inside the App Store app
+alias tailscale="/Applications/Tailscale.app/Contents/MacOS/Tailscale"
 alias dup="$HOME/.local/bin/dup"
 # Mac: update Homebrew + App Store apps (`brewup --dry-run` to preview)
 alias brewup="$HOME/.local/bin/brewup"
