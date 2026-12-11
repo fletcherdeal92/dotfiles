@@ -60,7 +60,16 @@ badge=(
 	background.drawing=off
 )
 
-for sid in $("$HYPRSPACE_BIN" list-workspaces --all 2>/dev/null); do
+# At login sketchybar and Hyprspace start together; wait (up to 20s) for Hyprspace to answer,
+# or the bar comes up with no workspace numbers
+workspaces=""
+for _ in $(seq 1 40); do
+	workspaces="$("$HYPRSPACE_BIN" list-workspaces --all 2>/dev/null)"
+	[ -n "$workspaces" ] && break
+	sleep 0.5
+done
+
+for sid in $workspaces; do
 	space=(
 		icon="$sid"
 		icon.color=$MUTED
